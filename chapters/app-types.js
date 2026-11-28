@@ -74,7 +74,9 @@ const APPS = [
 const X = (c) => 70 + c * 145, Y = (r) => 40 + r * 82;
 
 function diagram(app, active, dot) {
-  const svg = s("svg", { viewBox: "0 0 720 250", role: "img", "aria-label": `Architecture of a ${app.name}` });
+  // fit the drawing to the rows this app uses, so small architectures don't leave an empty band
+  const rows = app.nodes.map((n) => n[3]), top = Y(Math.min(...rows)) - 30, bottom = Y(Math.max(...rows)) + 30;
+  const svg = s("svg", { viewBox: `0 ${top} 720 ${bottom - top}`, role: "img", "aria-label": `Architecture of a ${app.name}` });
   const pos = Object.fromEntries(app.nodes.map(([id, , c, r]) => [id, [X(c), Y(r)]]));
   for (const [a, b] of app.edges) svg.append(s("line", { x1: pos[a][0], y1: pos[a][1], x2: pos[b][0], y2: pos[b][1], class: "wire" }));
   for (const [id, label, c, r, kind] of app.nodes) {
