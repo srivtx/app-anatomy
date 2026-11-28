@@ -47,7 +47,10 @@ export default function (root, { id }) {
     draw(p50, p99);
   }
 
+  let last = null;
+  fc.redraw = () => last && draw(...last);
   function draw(p50, p99) {
+    last = [p50, p99];
     const c = fc.colors; fc.clear();
     // histogram, log x from 2 to 1000 ms
     const X0 = 40, X1 = 410, Y0 = 34, Y1 = 220, lo = Math.log(2), hi = Math.log(1000);

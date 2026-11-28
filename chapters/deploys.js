@@ -53,6 +53,7 @@ export default function (root, { id }) {
   const fc = flowCanvas({ width: 720, height: 300 + 0, label: "Traffic on the new version and error rate over an hour" });
   const st = stats([{ label: "Requests broken by the bug" }, { label: "Noticed after" }, { label: "End state" }]);
 
+  fc.redraw = () => draw();
   function draw() {
     const sim = simulate(strategy, bug), c = fc.colors; fc.clear();
     const L = 52, R = 700, X = (t) => L + ((R - L) * t) / T, ctx = fc.ctx;

@@ -47,6 +47,7 @@ export default function (root, { id }) {
     draw(r);
   }
 
+  fc.redraw = () => draw(compute());
   function draw(r) {
     const c = fc.colors; fc.clear();
     const rows = [

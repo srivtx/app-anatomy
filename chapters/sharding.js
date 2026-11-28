@@ -86,6 +86,7 @@ export default function (root, { id }) {
     fc.line(fx, 38, fx, 44 + nodes.length * rowH, { color: c["ink-3"], dash: [4, 4], lw: 1 });
   }
 
+  fc.redraw = draw;
   const lp = loop((dt) => { if (flash > 0) { flash -= dt; draw(); } }, fc.el);
   const add = () => nodes.length < NAMES.length && change([...nodes, NAMES.find((n) => !nodes.includes(n))]);
   const remove = () => nodes.length > 2 && change(nodes.filter((n) => n !== nodes[1]));
