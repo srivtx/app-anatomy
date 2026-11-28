@@ -47,7 +47,11 @@ function phone(state, label) {
   const W = 120, H = 200;
   const g = s("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${label}: ${state}`, style: "max-width:120px;margin:0 auto" });
   g.append(s("rect", { x: 1, y: 1, width: W - 2, height: H - 2, rx: 14, class: "node-box" }));
-  if (state !== "blank") {
+  if (state === "blank") {
+    // say what a blank frame means, so a fresh page doesn't look broken
+    g.append(s("text", { x: 60, y: 96, "text-anchor": "middle", class: "node-sub", text: "blank screen" }));
+    g.append(s("text", { x: 60, y: 112, "text-anchor": "middle", class: "node-sub", style: "opacity:.7", text: "press Play" }));
+  } else {
     g.append(s("rect", { x: 10, y: 12, width: 100, height: 14, rx: 3, style: "fill:var(--sunken)" }));
     if (state === "shell") {
       for (let i = 0; i < 3; i++) g.append(s("rect", { x: 10, y: 40 + i * 24, width: 100 - i * 18, height: 12, rx: 3, style: "fill:var(--sunken)" }));
