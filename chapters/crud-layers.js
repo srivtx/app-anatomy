@@ -142,7 +142,7 @@ export default function (root, { id }) {
         h("div.stage-body",
           h("div.split",
             h("div", h("div.eyebrow", "The app"), h("div.row", input, button("Add", add, "primary")), flash, list),
-            h("div", h("div.eyebrow", "The request, layer by layer"), summary, h("div", { style: { marginTop: "8px", maxHeight: "420px", overflow: "auto" } }, traceEl)),
+            h("div", h("div.eyebrow", "The request, layer by layer"), summary, h("div.sbox", { style: { marginTop: "8px", maxHeight: "420px", overflow: "auto" } }, traceEl)),
           ),
         ),
       ),

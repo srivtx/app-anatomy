@@ -79,7 +79,7 @@ export default function (root, { id }) {
 
   // console
   let server = makeServer(), nextId = 1, transport = "stdio", sessionId = null;
-  const log = h("div", { style: { display: "flex", flexDirection: "column", gap: "8px", maxHeight: "460px", overflow: "auto" } });
+  const log = h("div.sbox", { style: { display: "flex", flexDirection: "column", gap: "8px", maxHeight: "460px", overflow: "auto" } });
   const stateEl = h("span.pill");
   const cityIn = h("input", { type: "text", value: "Lisbon", "aria-label": "City", style: { width: "110px", padding: "4px 8px", border: "1px solid var(--line)", borderRadius: "8px", background: "var(--surface)" } });
   const noteIn = h("input", { type: "text", value: "Read the MCP spec", "aria-label": "Note title", style: { width: "150px", padding: "4px 8px", border: "1px solid var(--line)", borderRadius: "8px", background: "var(--surface)" } });

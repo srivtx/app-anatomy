@@ -57,7 +57,7 @@ function loopDiagram(stage) {
 
 export default function (root, { id }) {
   let messages, pending, stage, calls, done;
-  const transcript = h("div", { style: { display: "flex", flexDirection: "column", gap: "8px", maxHeight: "460px", overflow: "auto" } });
+  const transcript = h("div.sbox", { style: { display: "flex", flexDirection: "column", gap: "8px", maxHeight: "460px", overflow: "auto" } });
   const controls = h("div", { style: { display: "grid", gap: "10px" } });
   const dia = h("div");
   const st = stats([{ label: "Model calls" }, { label: "Messages in history" }, { label: "History size (≈ tokens)" }, { label: "Status" }]);
@@ -112,7 +112,7 @@ export default function (root, { id }) {
     if (done) controls.replaceChildren(callout("tip", "The loop ended", "<p>The model answered without asking for a tool, so <code>stop_reason</code> is <code>end_turn</code> and your code shows the text to the user. Run it again and make different choices.</p>"), button("Start over", reset, "primary"));
     else if (pending.length) controls.replaceChildren(h("div.eyebrow", "You are the tool runtime: what does each tool return?"),
       ...pending.map((p) => h("div", { style: { border: "1px solid var(--line)", borderRadius: "10px", padding: "8px 10px", background: "var(--bg)" } },
-        h("div", { style: { font: "600 13px var(--mono)" } }, `${p.use.name}(${JSON.stringify(p.use.input)})`, p.use.name === "book_flight" ? h("span.pill.warn", { style: { marginLeft: "8px" } }, "needs approval") : null),
+        h("div", { style: { font: "600 13px var(--mono)", overflowWrap: "anywhere" } }, `${p.use.name}(${JSON.stringify(p.use.input)})`, p.use.name === "book_flight" ? h("span.pill.warn", { style: { marginLeft: "8px" } }, "needs approval") : null),
         h("div.row", { style: { marginTop: "6px" } }, OUTCOMES[p.use.name].map((o, k) => h(`button.btn.small${p.choice === k ? ".primary" : ""}`, { type: "button", onclick: () => { p.choice = k; render(); } }, o.label))))),
       button(`Send ${pending.length} tool result${pending.length > 1 ? "s" : ""} to the model`, sendResults, "primary"));
     if (pending.length) controls.lastChild.disabled = pending.some((p) => p.choice === null);

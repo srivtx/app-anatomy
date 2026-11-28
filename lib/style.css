@@ -103,7 +103,8 @@ a.card:hover { border-color: var(--accent); }
 /* stage: the simulation panel */
 .stage { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; margin-top: 8px; }
 .stage-controls { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; padding: 14px 16px; border-bottom: 1px solid var(--line); background: var(--sunken); }
-.stage-body { padding: 16px; display: grid; gap: 14px; min-width: 0; }
+.stage-body { padding: 16px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; }
+.stage-body > *, .split > * { min-width: 0; }
 .stage svg { display: block; width: 100%; height: auto; }
 .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 
@@ -947,3 +948,19 @@ footer.site::before { content: ""; position: absolute; left: 0; right: 0; top: 3
 .burst { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
 .burst i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; animation: burst .75s cubic-bezier(.2,.7,.3,1) forwards; }
 @keyframes burst { 0% { transform: translate(0,0) scale(1); opacity: 1; } 70% { opacity: 1; } 100% { transform: translate(var(--x), calc(var(--y) + 18px)) scale(.4); opacity: 0; } }
+
+/* ======================== no visible scrollbars inside the page ========================
+   The page itself keeps its scrollbar. Every box that scrolls inside it hides its bar, and
+   scrollfade.js fades the edge that has more to show (and lets the mouse drag wide strips). */
+body * { scrollbar-width: none; -ms-overflow-style: none; }
+body *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.sf { -webkit-mask-image: var(--sfx), var(--sfy); mask-image: var(--sfx), var(--sfy); -webkit-mask-composite: source-in; mask-composite: intersect; }
+[data-drag] { cursor: grab; }
+[data-drag].dragging { cursor: grabbing; user-select: none; }
+
+/* the page's own scrollbar: kept (it's how long pages are read) but thin and in the site's colours */
+html { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink-3) 45%, transparent) transparent; }
+html::-webkit-scrollbar { width: 10px; }
+html::-webkit-scrollbar-track { background: transparent; }
+html::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink-3) 40%, transparent); border-radius: 10px; border: 3px solid var(--bg); }
+html::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink-3) 65%, transparent); }
