@@ -57,7 +57,7 @@ function diagram(current, lastEdge) {
 export default function (root, { id }) {
   let state = "cart", last = null, days = 5;
   const history = [];
-  const dia = h("div"), log = h("pre.log"), btns = h("div.row"), hist = h("pre.log", { style: { maxHeight: "140px" } });
+  const dia = h("div.wide-svg"), log = h("pre.log"), btns = h("div.row"), hist = h("pre.log", { style: { maxHeight: "140px" } });
 
   function fire(event, replay = false) {
     const t = TRANSITIONS.find((x) => x.from === state && x.event === event);

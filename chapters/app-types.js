@@ -90,7 +90,7 @@ function diagram(app, active, dot) {
 
 export default function (root, { id }) {
   let app = APPS[0], raf = 0;
-  const dia = h("div"), info = h("div");
+  const dia = h("div.wide-svg"), info = h("div");
   const picker = h("div.row", APPS.map((a) => h("button.btn.small", { type: "button", "aria-pressed": "false", onclick: () => choose(a) }, a.name)));
 
   function choose(a) {

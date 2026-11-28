@@ -69,7 +69,7 @@ function waterfall(res) {
 
 export default function (root, { id }) {
   const o = { rtt: 120, dnsCached: false, tls: "1.3", http: "2", cdn: false, warm: false, queries: 5 };
-  const chart = h("div");
+  const chart = h("div.wide-svg");
   const st = stats([{ label: "Time to first byte" }, { label: "HTML done" }, { label: "Page loaded" }, { label: "Round trips paid" }]);
   const note = h("p.muted", { style: { margin: 0, fontSize: "14px" } });
 

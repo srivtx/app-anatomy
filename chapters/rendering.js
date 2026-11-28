@@ -91,7 +91,7 @@ export default function (root, { id }) {
     });
     svg.append(s("line", { x1: x(t), x2: x(t), y1: 0, y2: KEYS.length * rowH, style: "stroke:var(--warm);stroke-width:2" }));
     scrub.querySelector("input").max = Math.ceil(max / 10) * 10;
-    lanes.replaceChildren(svg, h("div.legend", { style: { marginTop: "6px" } }, ...[["connect / shell", "--c4"], ["data", "--c1"], ["HTML", "--c3"], ["download JS", "--c2"], ["run / hydrate", "--c5"]].map(([n, c]) => h("span", h("i", { style: { background: `var(${c})` } }), n)), h("span", "│ dashed: first paint · thin: content · thick: clickable")));
+    lanes.replaceChildren(h("div.wide-svg", svg), h("div.legend", { style: { marginTop: "6px" } }, ...[["connect / shell", "--c4"], ["data", "--c1"], ["HTML", "--c3"], ["download JS", "--c2"], ["run / hydrate", "--c5"]].map(([n, c]) => h("span", h("i", { style: { background: `var(${c})` } }), n)), h("span", "│ dashed: first paint · thin: content · thick: clickable")));
   }
   function drawFrames() {
     frames.replaceChildren(...KEYS.map((k) => {

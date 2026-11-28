@@ -970,3 +970,11 @@ html::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink-3
 .seg.wrapped button { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .seg.wrapped button:last-child { border-right: 1px solid var(--line); }
 .seg.wrapped button[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* wide drawings on phones: keep a readable width and scroll sideways instead of shrinking the text to nothing */
+.wide-canvas, .wide-svg { min-width: 0; }
+@media (max-width: 560px) {
+  .wide-canvas:has(> canvas[data-wide]), .wide-svg { overflow-x: auto; overscroll-behavior-x: contain; }
+  .wide-canvas > canvas[data-wide], .wide-svg > svg { min-width: 600px; }
+  .wide-canvas:has(> canvas[data-wide])::after, .wide-svg::after { content: "↔ swipe to see the whole drawing"; display: block; position: sticky; left: 0; width: max-content; padding: 6px 2px 0; font: 600 11px/1.2 var(--mono); color: var(--ink-3); }
+}
