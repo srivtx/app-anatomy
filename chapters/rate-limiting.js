@@ -73,9 +73,10 @@ export default function (root, { id }) {
   // reconstruct bucket level at time s from its decision history
   function levelAt(s) {
     const hist = lim.bucket.history;
-    let lv = L, last = 0;
+    let lv = L, last = null;
     for (const [ht, after] of hist) { if (ht > s) break; lv = after; last = ht; }
-    return Math.min(L, lv + (s - last) * (L / W));
+    if (last === null) return L;   // before any request the bucket is full
+    return Math.max(0, Math.min(L, lv + (s - last) * (L / W)));
   }
 
   let acc = 0;
