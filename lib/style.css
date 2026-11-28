@@ -964,3 +964,9 @@ html::-webkit-scrollbar { width: 10px; }
 html::-webkit-scrollbar-track { background: transparent; }
 html::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink-3) 40%, transparent); border-radius: 10px; border: 3px solid var(--bg); }
 html::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink-3) 65%, transparent); }
+
+/* segmented options that don't fit on one line become separate chips instead of a ragged joined box */
+.seg.wrapped { border: 0; background: none; overflow: visible; gap: 6px; border-radius: 0; }
+.seg.wrapped button { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.seg.wrapped button:last-child { border-right: 1px solid var(--line); }
+.seg.wrapped button[aria-pressed="true"] { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
