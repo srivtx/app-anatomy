@@ -1131,11 +1131,11 @@ html::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--ink-3
 .ask-end { align-items: stretch; }
 .ask-end > a.btn { align-self: center; }
 
-/* pictures inside Neuro's messages */
+/* pictures inside Servo's messages */
 .av { margin-top: 12px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); display: grid; gap: 10px; }
 .av-svg { width: 100%; height: auto; max-height: 300px; display: block; }
 .ask-viz .av-svg { max-width: 600px; margin-inline: auto; padding: 8px; border-radius: 14px; background: radial-gradient(circle, color-mix(in srgb, var(--ink-3) 22%, transparent) 1px, transparent 1.3px) 0 0 / 16px 16px, var(--bg); border: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
-/* sliders in Neuro's pictures: a thin track, filled up to a round thumb */
+/* sliders in Servo's pictures: a thin track, filled up to a round thumb */
 .av input[type="range"], .ask-guess input[type="range"] { -webkit-appearance: none; appearance: none; height: 22px; background: transparent; cursor: pointer; --tc: var(--zc, var(--accent)); }
 .av input[type="range"]::-webkit-slider-runnable-track, .ask-guess input[type="range"]::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--tc) var(--p, 50%), var(--sunken) var(--p, 50%)); }
 .av input[type="range"]::-moz-range-track, .ask-guess input[type="range"]::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, var(--tc) var(--p, 50%), var(--sunken) var(--p, 50%)); }
