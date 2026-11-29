@@ -26,6 +26,19 @@ Start with a single request. End with load balancers, queues, databases, LLM age
 
 Each chapter includes at least one **dilemma**: a real trade-off with no free answer, and what teams usually choose.
 
+## Ways in
+
+- **Ask Servo** (`/ask`): 16 short conversations in very easy English, from “what is a server?” to shipping with a canary. Servo asks, you answer, and small pictures inside the chat let you try each idea (a DNS lookup, a cache filling up, a payment retried without a double charge). A winding journey map tracks where you are.
+- **Learning paths** (`/paths`): From zero, Essentials, System design interview, Running it for real, AI app builder, Front end and real-time, or Everything. Each is drawn as a metro line with your next stop marked, and a transit map shows where the paths overlap. Chapters on your path say so, and Next follows it.
+- **Step-throughs**: real handler code next to a live diagram of the system. Each step lights one line, moves the request to the part that runs it, and shows the data at that moment. Six of them: a page load, cache-aside, logging in, a queued email, a payment charged once, and an agent loop.
+
+## Inside every chapter
+
+- **The goal first**: what this part of an app is for, before how it works, beside an original voxel illustration of the thing (34 of them: servers, a B-tree, a token bucket, a hash ring, a canary for deploys…).
+- **Why, all the way down**: in eight chapters, a chain of “why?” you dig through one level at a time until you hit bedrock (the speed of light, logarithms, the pigeonhole principle…).
+- **Beyond this chapter**: field notes (what works, traps, numbers to remember) for every chapter, and **Happened for real**: outages from public post-mortems that the chapter explains, such as Knight Capital, the CrowdStrike update, GitHub's 43-second split and Roblox's 73-hour outage.
+- **Word hints**: the first use of a term like TTL, quorum or p99 gets a dotted underline; hover or tap for a plain definition (can be turned off in Settings).
+
 ## Run it
 
 No build step and no dependencies. It's plain HTML, CSS and ES modules.
@@ -41,10 +54,17 @@ npm test           # opens every chapter in Chromium, pokes every control, fails
 
 ```
 index.html, learn.html   home (course map) and the chapter shell (/learn?c=<id>)
+ask.html, paths.html     Ask Servo and the learning paths
 lib/core.js              DOM builder, seeded RNG, percentiles, animation loop, progress
 lib/widgets.js           sliders, predict cards, steppers, code tabs, live charts, dilemmas
 lib/flow.js              canvas layer for traffic simulations (boxes, wires, moving dots)
 lib/catalog.js           the curriculum
+lib/intro.js, art.js     each chapter's goal, voxel picture and why-chain; the voxel scenes
+lib/notes.js             field notes and real outages per chapter
+lib/walk.js              step-throughs: code plus a live system diagram
+lib/ask/, askpage.js     Ask Servo's conversations, pictures (askviz.js) and page
+lib/paths.js             learning paths; pathspage.js draws /paths
+lib/glossary.js          plain-word definitions for the word hints
 chapters/<id>.js         one module per chapter: export default (root) => { ... }
 test/smoke.mjs           browser test for every page
 ```
