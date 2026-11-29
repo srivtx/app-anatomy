@@ -1612,3 +1612,7 @@ pre.code.folded { max-height: 372px; overflow-y: hidden; -webkit-mask-image: lin
 .oops-lesson { margin-top: 10px; padding: 8px 12px; border-radius: 10px; background: var(--good-bg); color: var(--ink); font-size: 14px; border-left: 3px solid var(--good); }
 .oops-lesson::before { content: "Lesson · "; font: 600 11px var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--good); }
 @media (max-width: 560px) { .oops { grid-template-columns: 1fr; } .oops-ic { width: 48px; height: 48px; } .oops-ic svg { width: 36px; } }
+.gterm { text-decoration: underline dotted color-mix(in srgb, var(--accent) 70%, transparent); text-decoration-thickness: 1.5px; text-underline-offset: 3px; cursor: help; border-radius: 3px; }
+.gterm:hover, .gterm:focus-visible { background: var(--accent-soft); outline: none; }
+.gl-pop { position: absolute; z-index: 60; padding: 10px 12px; border-radius: 10px; background: var(--surface); color: var(--ink-2); border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(0,0,0,.16); font-size: 14px; line-height: 1.45; pointer-events: none; }
+.gl-pop b { color: var(--ink); }
