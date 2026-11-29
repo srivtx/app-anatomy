@@ -1742,3 +1742,7 @@ pre.code.folded { max-height: 372px; overflow-y: hidden; -webkit-mask-image: lin
 .town.compact { display: block; }
 .town.compact .town-tag:not(.focus) { display: none; }
 .where .btn { text-decoration: none; }
+.where.fresh .eyebrow { color: var(--c4); }
+.where.lighting .where-pic > .town > .town-stage > svg { animation: lightUp 1.1s ease-out; }
+@keyframes lightUp { 0% { filter: grayscale(1) brightness(1.15); } 60% { filter: grayscale(0) brightness(1.12); } 100% { filter: none; } }
+:root[data-motion="reduce"] .where.lighting .town-stage > svg { animation: none; }
