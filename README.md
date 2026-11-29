@@ -30,6 +30,7 @@ Each chapter includes at least one **dilemma**: a real trade-off with no free an
 
 - **Ask Servo** (`/ask`): 16 short conversations in very easy English, from “what is a server?” to shipping with a canary. Servo asks, you answer, and small pictures inside the chat let you try each idea (a DNS lookup, a cache filling up, a payment retried without a double charge). A winding journey map tracks where you are.
 - **Learning paths** (`/paths`): From zero, Essentials, System design interview, Running it for real, AI app builder, Front end and real-time, or Everything. Each is drawn as a metro line with your next stop marked, and a transit map shows where the paths overlap. Chapters on your path say so, and Next follows it.
+- **The whole machine**: one voxel picture of a complete app laid out as a little town: a phone, DNS, the front gate, a load balancer, app servers, a cache, the database and its replicas, a queue and worker, dashboards, a launch pad and an AI corner. Each part stays a pale blueprint until you open one of its chapters, then lights up; requests ride the roads between them. Click any part to see what it does and which chapters teach it.
 - **Step-throughs**: real handler code next to a live diagram of the system. Each step lights one line, moves the request to the part that runs it, and shows the data at that moment. Six of them: a page load, cache-aside, logging in, a queued email, a payment charged once, and an agent loop.
 
 ## Inside every chapter
@@ -37,6 +38,7 @@ Each chapter includes at least one **dilemma**: a real trade-off with no free an
 - **The goal first**: what this part of an app is for, before how it works, beside an original voxel illustration of the thing (34 of them: servers, a B-tree, a token bucket, a hash ring, a canary for deploys…).
 - **Why, all the way down**: in eight chapters, a chain of “why?” you dig through one level at a time until you hit bedrock (the speed of light, logarithms, the pigeonhole principle…).
 - **Beyond this chapter**: field notes (what works, traps, numbers to remember) for every chapter, and **Happened for real**: outages from public post-mortems that the chapter explains, such as Knight Capital, the CrowdStrike update, GitHub's 43-second split and Roblox's 73-hour outage.
+- **Where this lives in your app**: the town again, with this chapter's part picked out (and a small celebration the first time a chapter lights a part up).
 - **Word hints**: the first use of a term like TTL, quorum or p99 gets a dotted underline; hover or tap for a plain definition (can be turned off in Settings).
 
 ## Run it
@@ -62,6 +64,7 @@ lib/catalog.js           the curriculum
 lib/intro.js, art.js     each chapter's goal, voxel picture and why-chain; the voxel scenes
 lib/notes.js             field notes and real outages per chapter
 lib/walk.js              step-throughs: code plus a live system diagram
+lib/town.js              the whole machine: the voxel town, its parts, roads and requests
 lib/ask/, askpage.js     Ask Servo's conversations, pictures (askviz.js) and page
 lib/paths.js             learning paths; pathspage.js draws /paths
 lib/glossary.js          plain-word definitions for the word hints
