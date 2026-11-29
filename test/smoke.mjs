@@ -55,6 +55,15 @@ if (!only || only === "quiz") {
   if (!only) await visit("/", "home");
   await visit("/quiz", "quiz", async (p) => { await p.click(".qz-word"); await p.click(".qz-go"); await p.click(".qz-opt"); await p.waitForTimeout(200); });
   await visit("/settings", "settings", async (p) => { for (const b of await p.$$(".set-seg button")) await b.click().catch(() => {}); });
+  await visit("/paths", "paths", async (p) => { for (const b of (await p.$$(".md-card")).slice(0, 7)) await b.click().catch(() => {}); });
+  await visit("/ask", "ask", async (p) => {
+    // walk the first conversation to the end: answer, guess, try, next
+    for (let n = 0; n < 40 && !(await p.$(".ask-done")); n++) {
+      await p.evaluate(() => { const st = document.querySelector(".ask-stage"); (st.querySelector(".ask-next") || st.querySelector(".ask-opt:not(:disabled)") || st.querySelector(".ask-guess button") || st.querySelector(".ask-skip"))?.click(); });
+      await p.waitForTimeout(450);
+    }
+    if (!(await p.$(".ask-done"))) throw new Error("conversation did not finish");
+  });
 }
 for (const c of ALL.filter((c) => c.live && (!only || c.id === only))) await visit(`/learn?c=${c.id}`, c.id, pokeAll);
 await browser.close();
