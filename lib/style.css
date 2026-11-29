@@ -1723,3 +1723,22 @@ pre.code.folded { max-height: 372px; overflow-y: hidden; -webkit-mask-image: lin
 }
 :root[data-theme="dark"] .town-stage > svg { filter: brightness(.86) saturate(1.05) drop-shadow(0 16px 18px rgba(0, 0, 0, .55)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .town-stage > svg { filter: brightness(.86) saturate(1.05) drop-shadow(0 16px 18px rgba(0, 0, 0, .55)); } }
+
+/* chapter picture leans toward the pointer */
+.ch-pic { perspective: 700px; }
+.ch-pic .vx-art { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .35s cubic-bezier(.2, .8, .2, 1); transform-style: preserve-3d; }
+:root[data-motion="reduce"] .ch-pic .vx-art { transform: none; }
+
+/* where this chapter's part lives in a whole app */
+.where { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px; align-items: center; margin-top: 36px; padding: 22px;
+  border: 1px solid var(--line); border-radius: 20px; background: radial-gradient(110% 90% at 0% 0%, color-mix(in srgb, var(--accent) 8%, var(--card)), var(--card) 65%); }
+.where-pic { position: relative; padding-top: 26px; }
+.where-t h3 { font: 500 30px/1.1 var(--serif); margin: 8px 0 8px; }
+.where-t p { color: var(--ink-2); margin: 0 0 12px; }
+.where-n { font-size: 14px; }
+.where-n b { color: var(--ink); font-family: var(--mono); }
+.where .town-tag.focus { font-size: 10.5px; }
+@media (max-width: 760px) { .where { grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 14px; } }
+.town.compact { display: block; }
+.town.compact .town-tag:not(.focus) { display: none; }
+.where .btn { text-decoration: none; }
