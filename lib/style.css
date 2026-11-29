@@ -1626,7 +1626,7 @@ pre.code.folded { max-height: 372px; overflow-y: hidden; -webkit-mask-image: lin
 .wk-ctl { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 .wk-count { font: 500 12px var(--mono); color: var(--ink-3); margin-right: 4px; }
 .wk-bar { height: 3px; background: var(--sunken); } .wk-bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .35s; }
-.wk-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+.wk-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
 .wk-code { position: relative; padding: 30px 0 12px; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--sunken) 35%, var(--surface)); overflow-x: auto; max-height: 420px; }
 .wk-lang { position: absolute; top: 8px; left: 14px; font: 600 10.5px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .wk-ln { display: grid; grid-template-columns: 34px max-content; align-items: baseline; padding: 1.5px 12px 1.5px 0; font: 12.5px/1.65 var(--mono); color: var(--ink-3); opacity: .6; transition: opacity .2s, background .2s; border-left: 3px solid transparent; }
@@ -1640,7 +1640,7 @@ pre.code.folded { max-height: 372px; overflow-y: hidden; -webkit-mask-image: lin
 .wk-edge.on { stroke: var(--accent); stroke-dasharray: 6 6; animation: wkFlow .6s linear infinite; }
 @keyframes wkFlow { to { stroke-dashoffset: -12; } }
 .wk-node rect { fill: var(--surface); stroke: color-mix(in srgb, var(--nc) 55%, var(--line)); stroke-width: 1.5; transition: fill .25s, stroke-width .25s; }
-.wk-node text { font: 600 12px var(--body); fill: var(--ink-2); }
+.wk-node text { font: 600 14px var(--body); fill: var(--ink-2); }
 .wk-node.on rect { fill: color-mix(in srgb, var(--nc) 18%, var(--surface)); stroke: var(--nc); stroke-width: 3; }
 .wk-node.on text { fill: var(--ink); }
 .wk-pk { fill: var(--c4); stroke: var(--surface); stroke-width: 3; transition: cx .5s cubic-bezier(.4, 0, .2, 1), cy .5s cubic-bezier(.4, 0, .2, 1); filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
